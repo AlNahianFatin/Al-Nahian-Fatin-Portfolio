@@ -76,7 +76,7 @@ export default async function Home() {
                 ))
               }
             </div>
-            
+
             <div className="mt-12 flex flex-wrap gap-3 text-xs text-slate-500">
               <span className="rounded-full border border-white/8 px-3 py-1.5">{data.skills.length} skill{data.skills.length > 1 ? "s" : ""}</span>
               <span className="rounded-full border border-white/8 px-3 py-1.5">{projects.length} project{projects.length > 1 ? "s" : ""}</span>
@@ -157,7 +157,11 @@ export default async function Home() {
         <section id="skills" className="section">
           <div className="container-page">
             <p className="dir-label">skills</p>
-            <h2 className="display mb-10 text-4xl sm:text-5xl">{data.settings.skillHeadingText ?? ""}</h2>
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+
+              <h2 className="display text-4xl sm:text-5xl">{data.settings.skillHeadingText ?? ""}</h2>
+              <p className="max-w-sm text-xs leading-6 text-slate-500">{data.settings.skillDescriptionText ?? ""}</p>
+            </div>
             <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {
                 skillCategories.map(([category, items]) =>
@@ -225,7 +229,7 @@ export default async function Home() {
                           </a>}
                         {
                           x.liveUrl &&
-                          <a href={x.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2 px-4! py-2! text-xs">Live demo
+                          <a href={x.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2 px-4! py-2! text-xs">Live Link
                             <ArrowUpRight size={14} />
                           </a>
                         }
@@ -244,7 +248,10 @@ export default async function Home() {
         <section id="experience" className="section">
           <div className="container-page">
             <p className="dir-label">experience</p>
-            <h2 className="display mb-10 text-4xl sm:text-5xl">{data.settings.experienceHeadingText ?? ""}</h2>
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+              <h2 className="display text-4xl sm:text-5xl">{data.settings.experienceHeadingText ?? ""}</h2>
+              <p className="max-w-sm text-xs leading-6 text-slate-500">{data.settings.experienceDescriptionText ?? ""}</p>
+            </div>
             <div className="timeline space-y-8">
               {data.experience.map(x => <article key={x.id} className="timeline-item">
                 <span className="timeline-dot" />
@@ -267,7 +274,10 @@ export default async function Home() {
         <section id="publications" className="section">
           <div className="container-page">
             <p className="dir-label">writing</p>
-            <h2 className="display mb-10 text-4xl sm:text-5xl">{data.settings.publicationHeadingText ?? ""}</h2>
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+              <h2 className="display text-4xl sm:text-5xl">{data.settings.publicationHeadingText ?? ""}</h2>
+              <p className="max-w-sm text-xs leading-6 text-slate-500">{data.settings.publicationDescriptionText ?? ""}</p>
+            </div>
             <div className="grid gap-4 md:grid-cols-2">
               {
                 data.publications.map(x =>

@@ -120,6 +120,7 @@ async function main() {
     update: { value: "Explore my works" },
     create: { key: "heroViewProjectsText", value: "Explore my works" }
   });
+
   await prisma.portfolioSetting.upsert({
     where: { key: "educationHeadingText" },
     update: { value: "Academic timeline" },
@@ -130,11 +131,18 @@ async function main() {
     update: { value: "From one academic milestone to the next." },
     create: { key: "educationDescriptionText", value: "From one academic milestone to the next." }
   });
+
   await prisma.portfolioSetting.upsert({
     where: { key: "skillHeadingText" },
     update: { value: "My toolkits" },
     create: { key: "skillHeadingText", value: "My toolkits" }
   });
+  await prisma.portfolioSetting.upsert({
+    where: { key: "skillDescriptionText" },
+    update: { value: "Tools frequently used for maximum productivity." },
+    create: { key: "skillDescriptionText", value: "Tools frequently used for maximum productivity." }
+  });
+
   await prisma.portfolioSetting.upsert({
     where: { key: "projectHeadingText" },
     update: { value: "Things I've built" },
@@ -145,16 +153,29 @@ async function main() {
     update: { value: "A visual archive of my selected works." },
     create: { key: "projectDescriptionText", value: "A visual archive of my selected works." }
   });
+
   await prisma.portfolioSetting.upsert({
     where: { key: "experienceHeadingText" },
     update: { value: "Where I've contributed" },
     create: { key: "experienceHeadingText", value: "Where I've contributed" }
   });
   await prisma.portfolioSetting.upsert({
-    where: { key: "publicationHeadingText" },
-    update: { value: "Research & publications" },
-    create: { key: "publicationHeadingText", value: "Research & publications" }
+    where: { key: "experienceDescriptionText" },
+    update: { value: "My contributions in industries to solve real-life problems." },
+    create: { key: "experienceDescriptionText", value: "My contributions in industries to solve real-life problems." }
   });
+
+  await prisma.portfolioSetting.upsert({
+    where: { key: "publicationHeadingText" },
+    update: { value: "Researches & publications" },
+    create: { key: "publicationHeadingText", value: "Researches & publications" }
+  });
+  await prisma.portfolioSetting.upsert({
+    where: { key: "publicationDescriptionText" },
+    update: { value: "Interesting fields I found worth researching." },
+    create: { key: "publicationDescriptionText", value: "Interesting fields I found worth researching." }
+  });
+
   await prisma.portfolioSetting.upsert({
     where: { key: "contactHeadingText" },
     update: { value: "Let's build something." },
@@ -165,6 +186,7 @@ async function main() {
     update: { value: "Have a project, opportunity, or question? Send a message and I'll get back to you." },
     create: { key: "contactDescriptionText", value: "Have a project, opportunity, or question? Send a message and I'll get back to you." }
   });
+
   await prisma.portfolioSetting.upsert({
     where: { key: "portfolioMetadataTitle" },
     update: { value: `${process.env.NEXT_PUBLIC_USER_NAME} | Full-Stack Developer` },
