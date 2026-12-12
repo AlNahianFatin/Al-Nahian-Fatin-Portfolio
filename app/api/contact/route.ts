@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     await revalidateDashboard();
 
     try {
-      await sendNewMessageMail(saved.gmail, saved.message);
+      await sendNewMessageMail(saved.name, saved.email, saved.message);
     }
     catch (mailError) {
       console.error("SMTP error:", mailError);

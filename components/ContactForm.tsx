@@ -1,50 +1,21 @@
 "use client";
-import { useEffect, useState } from "react";
-import { Send, CheckCircle2, CircleX } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
+import { schema } from "../services/messageValidation";
+import { CheckCircle2, CircleX, Send } from "lucide-react";
 
-export function ContactForm() {
-  const [gmail, setGmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [gmailError, setGmailError] = useState("");
-  const [messageError, setMessageError] = useState("");
+export function ContactForm({ heading, description }: { heading?: string; description?: string }) {
   const [status, setStatus] = useState("");
   const [isSent, setIsSent] = useState(false);
+
   const [busy, setBusy] = useState(false);
+  const [errors, setErrors] = useState<{ name?: string[]; email?: string[]; message?: string[] }>({});
 
-  const [settings, setSettings] = useState<any>(null);
-
-  useEffect(() => {
-    const loadSettings = async () => {
-      try {
-        const response = await fetch("/api/setting");
-
-        if (!response.ok) {
-          toast.error("Failed to load contact texts!");
-          return;
-        }
-
-        const data = await response.json();
-
-        setSettings(data);
-      }
-      catch (error) {
-        console.error("Failed to load settings:", error);
-      }
-    };
-    loadSettings();
-  }, []);
-
-  async function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-
-    if (!gmail || !message) {
-      if (!gmail)
-        setGmailError("Please let me know who wants to be in touch!");
-
-      if (!message)
-        setMessageError("Oops! You forgot to type your actual message!");
-
+    const form = e.currentTarget;
+    const parsed = schema.safeParse(Object.fromEntries(new FormData(form)));
+    if (!parsed.success) {
       setIsSent(false);
       setStatus("You missed something!");
 
@@ -52,57 +23,26 @@ export function ContactForm() {
         setStatus("");
       }, 2000);
 
-      return;
+      return setErrors(parsed.error.flatten().fieldErrors);
     }
 
-    if (message && message.trim().length <= 5) {
-      setMessageError("Are you sure you have stated your purpose in just 5 letters?");
-
-      setIsSent(false);
-      setStatus("You may wanna recheck!");
-
-      setTimeout(() => {
-        setStatus("");
-      }, 2000);
-
-      return;
-    }
-
-    if (message && message.trim().length >= 5000) {
-      setMessageError("Are you sure you have 5000 characters to say? Please be concise!");
-
-      setIsSent(false);
-      setStatus("You may wanna recheck!");
-
-      setTimeout(() => {
-        setStatus("");
-      }, 2000);
-
-      return;
-    }
-
+    setErrors({});
     setBusy(true);
-    setStatus("");
-
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ gmail, message })
-      });
-
+      const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(parsed.data) });
       const data = await res.json();
-
       if (res.ok) {
         setIsSent(true);
         setStatus(data.message);
-        setGmail("");
-        setMessage("");
-        setGmailError("");
-        setMessageError("");
-      } else {
+
+        toast.success(data.message);
+        form.reset();
+      }
+      else {
         setIsSent(false);
         setStatus(data.message || "Something went wrong.");
+
+        toast.error(data.message);
       }
 
       setTimeout(() => {
@@ -113,6 +53,8 @@ export function ContactForm() {
     catch {
       setIsSent(false);
       setStatus("Unable to send your message right now.");
+
+      toast.error("Unable to send your message right now.");
     }
     finally {
       setBusy(false);
@@ -120,37 +62,31 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={submit} className="glass rounded-3xl p-5 sm:p-7">
-      <div className="mb-7">
-        <p className="text-xs uppercase tracking-[.18em] text-cyan-300">{settings?.contactFormHeadingText ?? ""}</p>
-        <h3 className="mt-2 font-(--font-display) text-2xl">{settings?.contactFormDescriptionText ?? ""}</h3>
-      </div>
+    <form onSubmit={submit} noValidate className="rounded-3xl p-6 sm:p-8" style={{ background: "var(--panel)" }}>
+      {heading && <h3 className="display text-2xl">{heading}</h3>}
+      {description && <p className="muted mt-2">{description}</p>}
 
-      <label className="block text-xs font-medium text-slate-300">Your email</label>
-      <input type="email" value={gmail} onChange={e => {
-        setGmail(e.target.value);
-        setGmailError("");
-      }}
-        className="mt-2 w-full rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-violet-400/60"
-        placeholder="you@example.com" />
-      <p className="text-red-400">{gmailError}</p>
+      <label className="mt-5 block font-semibold">Your name
+        <input name="name" type="text" className="field font-normal" placeholder="john doe" />
+      </label>
+      <p role="alert" className="text-sm text-red-600">{errors.name?.[0]}</p>
 
-      <label className="mt-5 block text-xs font-medium text-slate-300">Message</label>
-      <textarea value={message} onChange={e => {
-        setMessage(e.target.value);
-        setMessageError("");
-      }}
-        className="mt-2 min-h-40 w-full resize-y rounded-2xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-600 focus:border-violet-400/60"
-        placeholder="Tell me what you're thinking..." />
-      <p className="text-red-400">{messageError}</p>
+      <label className="mt-5 block font-semibold">Your email
+        <input name="email" type="email" className="field font-normal" placeholder="you@example.com" />
+      </label>
+      <p role="alert" className="text-sm text-red-600">{errors.email?.[0]}</p>
 
-      <button disabled={busy} className="btn-primary mt-5 inline-flex w-full items-center justify-center gap-2 disabled:opacity-50">
+      <label className="mt-4 block font-semibold">Your Message
+        <textarea name="message" rows={6} className="field font-normal" placeholder="Tell me what you're thinking..." />
+      </label>
+      <p role="alert" className="text-sm text-red-600">{errors.message?.[0]}</p>
+      <button disabled={busy} className="btn btn-accent mt-4 w-full disabled:opacity-60">
         {busy ? "Sending..." : <>Send message <Send size={15} /></>}
       </button>
 
       {
         status &&
-        <p className="mt-4 flex items-start gap-2 text-xs text-slate-300">
+        <p className="mt-4 flex items-start gap-2 text-xs font-md text-(--muted)">
           {
             isSent ? <CheckCircle2 size={15} className="mt-0.5 text-cyan-300" /> : <CircleX className="text-red-500" size={15} />
           }{status}

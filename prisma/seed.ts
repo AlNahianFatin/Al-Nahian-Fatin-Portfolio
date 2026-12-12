@@ -3,6 +3,17 @@ import { PrismaClient, TechnicalSkillCategory } from "@prisma/client";
 const prisma = new PrismaClient();
 
 async function main() {
+    await prisma.portfolioSetting.upsert({
+    where: { key: "portfolioMetadataTitle" },
+    update: { value: `${process.env.NEXT_PUBLIC_USER_NAME} | Full-Stack Developer` },
+    create: { key: "portfolioMetadataTitle", value: `${process.env.NEXT_PUBLIC_USER_NAME} | Full-Stack Developer` }
+  });
+  await prisma.portfolioSetting.upsert({
+    where: { key: "portfolioMetadataDescription" },
+    update: { value: `Personal portfolio of ${process.env.NEXT_PUBLIC_USER_NAME}.` },
+    create: { key: "portfolioMetadataDescription", value: `Personal portfolio of ${process.env.NEXT_PUBLIC_USER_NAME}.` }
+  });
+  
   await prisma.profile.upsert({
     where: { id: "profile-main" },
     update: {},
@@ -62,7 +73,6 @@ async function main() {
     ["PostgreSQL", TechnicalSkillCategory.DATABASE, 88],
     ["MySQL", TechnicalSkillCategory.DATABASE, 82],
   ];
-
   for (let i = 0; i < skills.length; i++) {
     const [name, category, level] = skills[i];
 
@@ -115,6 +125,18 @@ async function main() {
     }
   });
 
+  await prisma.portfolioSetting.upsert({
+    where: { key: "heroHeadlineText" },
+    update: { value: "Curious mind. Full-stack hands." },
+    create: { key: "heroHeadlineText", value: "Curious mind. Full-stack hands." }
+  });
+  
+  await prisma.portfolioSetting.upsert({
+    where: { key: "heroSecondaryText" },
+    update: { value: "From working code to experiences people remember." },
+    create: { key: "heroSecondaryText", value: "From working code to experiences people remember." }
+  });
+  
   await prisma.portfolioSetting.upsert({
     where: { key: "heroViewProjectsText" },
     update: { value: "Explore my works" },
@@ -185,17 +207,6 @@ async function main() {
     where: { key: "contactDescriptionText" },
     update: { value: "Have a project, opportunity, or question? Send a message and I'll get back to you." },
     create: { key: "contactDescriptionText", value: "Have a project, opportunity, or question? Send a message and I'll get back to you." }
-  });
-
-  await prisma.portfolioSetting.upsert({
-    where: { key: "portfolioMetadataTitle" },
-    update: { value: `${process.env.NEXT_PUBLIC_USER_NAME} | Full-Stack Developer` },
-    create: { key: "portfolioMetadataTitle", value: `${process.env.NEXT_PUBLIC_USER_NAME} | Full-Stack Developer` }
-  });
-  await prisma.portfolioSetting.upsert({
-    where: { key: "portfolioMetadataDescription" },
-    update: { value: `Personal portfolio of ${process.env.NEXT_PUBLIC_USER_NAME}.` },
-    create: { key: "portfolioMetadataDescription", value: `Personal portfolio of ${process.env.NEXT_PUBLIC_USER_NAME}.` }
   });
 
   console.log("Portfolio seed complete.");

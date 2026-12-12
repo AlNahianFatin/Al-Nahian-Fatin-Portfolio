@@ -3,7 +3,7 @@ import path from "path";
 import ejs from "ejs";
 import { transporter } from "./nodemailer";
 
-export async function sendNewMessageMail(gmail: string, message: string) {
+export async function sendNewMessageMail(name: string, email: string, message: string) {
   try {
     const year = new Date().toLocaleDateString().split("/")[2];
 
@@ -20,7 +20,8 @@ export async function sendNewMessageMail(gmail: string, message: string) {
     );
 
     const templateData = {
-      gmail,
+      name,
+      email,
       message,
       year,
       user: user.profile?.name,
@@ -31,7 +32,7 @@ export async function sendNewMessageMail(gmail: string, message: string) {
     await transporter.sendMail({
       from: process.env.SMTP_USER || process.env.EMAIL_SENDER,
       to: recipient,
-      subject: `New portfolio message from ${gmail}`,
+      subject: `New portfolio message from ${name}, ${email}`,
       html,
     });
   } catch (error) {
