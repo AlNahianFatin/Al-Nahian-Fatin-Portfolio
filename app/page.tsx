@@ -198,7 +198,11 @@ export default async function Home() {
                     <h3 className="display mt-2 text-xl">{x.title}</h3>
                     <p className="font-semibold">{x.publisher}</p>
                     <p className="muted mt-2">{x.description}</p>
-                    {x.url && <a className="link mt-3" href={x.url} {...out}>Read publication</a>}
+                    {x.url &&
+                      <a className="link mt-3" href={x.url} {...out}>
+                        Read publication
+                        <MoveUpRight className="size-4" />
+                      </a>}
                   </div>
                 </article></div>
               ))}
