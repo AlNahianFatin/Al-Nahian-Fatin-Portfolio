@@ -31,9 +31,9 @@ async function main() {
   });
 
   const socials = [
-    ["GitHub", "GitHub", process.env.GITHUB_LINK || "https://www.github.com", "github"],
-    ["LinkedIn", "LinkedIn", process.env.LINKEDIN_LINK || "https://www.linkedin.com", "linkedin"],
-    ["Facebook", "Facebook", process.env.FACEBOOK_LINK || "https://www.facebook.com", "facebook"],
+    ["GitHub", "GitHub", process.env.NEXT_PUBLIC_GITHUB_LINK || "https://www.github.com", "github"],
+    ["LinkedIn", "LinkedIn", process.env.NEXT_PUBLIC_LINKEDIN_LINK || "https://www.linkedin.com", "linkedin"],
+    ["Facebook", "Facebook", process.env.NEXT_PUBLIC_FACEBOOK_LINK || "https://www.facebook.com", "facebook"],
     ["Gmail", "Gmail", `mailto:${process.env.NEXT_PUBLIC_USER_EMAIL || "admin@example.com"}`, "mail"],
   ];
   for (let i = 0; i < socials.length; i++) {

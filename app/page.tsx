@@ -3,7 +3,7 @@ import { SkillMap } from "../components/SkillMap";
 import { Glitch } from "../components/Glitch";
 import { getPortfolio } from "../services/getPortfolio";
 import { Motion } from "../components/Motion";
-import { CornerRightDown, Download, Mail, MoveUpRight } from "lucide-react";
+import { CornerRightDown, Download, Mail, MoveUp, MoveUpRight } from "lucide-react";
 import { FaFacebook, FaGithub, FaGlobe, FaInstagram, FaLinkedin, FaTwitter, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 
@@ -45,10 +45,16 @@ export default async function Home() {
           {p?.imageUrl && <img src={p.imageUrl} alt={p.name} className="absolute bottom-0 right-0 top-16 h-[calc(100%-4rem)] w-full object-contain object-bottom opacity-35 lg:w-1/2 lg:opacity-100" />}
           <div className="wrap pointer-events-none relative flex h-full flex-col justify-center">
             {p?.availability && (
-              <p className="zoom-side rise text-base font-medium w-fit py-1 px-3 rounded-2xl bg-(--accent)/20 outline-2 outline-solid outline-(--accent) animate-pulse">
-                {p.availability}
-              </p>
+              /* The outer wrapper handles the one-time rise and zoom animation */
+              <div className="zoom-side rise w-fit">
+                <p className="flex items-center gap-2 w-fit py-1 px-3 rounded-2xl text-base font-medium bg-(--accent)/20 outline-2 outline-solid outline-(--accent) animate-pulse">
+                  <span className="w-2 h-2 bg-(--accent) rounded-full shrink-0"></span>
+                  {p.availability}
+                </p>
+              </div>
             )}
+
+
 
             <p className="mt-10 zoom-side rise text-2xl font-semibold">{p?.name} | {p?.title}</p>
             <div className="zoom-title">
@@ -99,6 +105,16 @@ export default async function Home() {
                   <p className="display text-3xl" style={{ color: "var(--accent)" }}>{String(i + 1).padStart(2, "0")}</p>
                   <h3 className="display text-2xl sm:text-3xl">{x.title}</h3>
                   <p>{x.description}</p>
+                  {!!x.features?.length && (
+                    <ul className="space-y-2">
+                      {x.features.map((feature, j) => (
+                        <li key={j} className="flex gap-3">
+                          <span aria-hidden style={{ color: "var(--accent)" }}>✦</span>
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   {chips(x.technologies)}
                   {projectLinks(x)}
                 </div>
@@ -210,15 +226,21 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer className="foot overflow-clip">
-        <p className="wrap display mb-10 text-[clamp(2rem,7vw,5.5rem)] uppercase"><Glitch text={p?.name || ""} /></p>
-        <div className="wrap flex flex-wrap items-center justify-between gap-6">
+      <footer className="foot overflow-clip w-full">
+        <p className="wrap display mb-10 text-[clamp(2rem,7vw,5.5rem)] text-center uppercase"><Glitch text={p?.name || ""} /></p>
+        <div className="wrap flex flex-wrap items-center justify-around gap-6">
           <p>&copy; {new Date().getFullYear()} {p?.name}</p>
-          <div className="flex flex-wrap gap-5">
-            {socials.map((x) => <a key={x.id} href={x.url} className="underline underline-offset-4" {...out}>{x.label || x.platform}</a>)}
-            {process.env.PORTFOLIO_GITHUB_LINK && <a href={process.env.PORTFOLIO_GITHUB_LINK} className="underline underline-offset-4" {...out}>Site source</a>}
-          </div>
-          <a href="#home" className="underline underline-offset-4">Back to top</a>
+          {
+            process.env.PORTFOLIO_GITHUB_LINK &&
+            <a href={process.env.PORTFOLIO_GITHUB_LINK} target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-white">
+              <FaGithub className="size-6" />
+            </a>
+          }
+        </div>
+        <div className="fixed right-4 bottom-4 z-50 flex items-center justify-center w-auto rounded-full bg-(--accent) p-3 shadow-lg">
+          <a href="#home" className="flex items-center gap-2 text-sm font-medium">
+            <MoveUp className="size-4" />
+          </a>
         </div>
       </footer>
     </main>

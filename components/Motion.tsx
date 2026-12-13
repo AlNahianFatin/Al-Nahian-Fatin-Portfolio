@@ -51,7 +51,7 @@ export function Motion() {
       if (hero) hero.style.setProperty("--z", String(clamp(scrollY / Math.max(1, hero.offsetHeight - vh))));
       items.forEach((el) => {
         const top = pageTop(el), h = el.offsetHeight;
-        const delay = el.offsetLeft > 100 ? 60 : 0; // right-hand column lands a beat later
+        const delay = (el.offsetLeft > 100 ? 60 : 0) + Number(el.dataset.delay || 0); // right-hand column lands a beat later
         const enter = clamp((vh - (top - scrollY) - delay) / Math.max(1, Math.min(vh * 0.8, vh - (top - max) - delay)));
         const leave = clamp((top + h - scrollY - 60) / Math.min(vh * 0.5, h));
         const p = Math.min(enter, leave), q = (1 - p) ** 2;
